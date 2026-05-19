@@ -1,19 +1,17 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace WebApplication1.Models;
+namespace WebApplication1.DTOs;
 
-[Table("PCs")]
-public class PCs {
-    [Key]
-    public int Id { get; set; }
+public class CreatePcRequestDto {
     [MaxLength(50)]
     public string? Name { get; set; } = string.Empty;
-    [Column(TypeName = "float(5)")]
+    [Required,Column(TypeName = "float(5)")]
     public float Weight { get; set; }
+    [Required]
     public int Warranty { get; set; }
+    [Required]
     public DateTime CreatedAt { get; set; }
+    [Required]
     public int Stock { get; set; }
-    
-    public IEnumerable<PCComponents> PCComponents { get; set; } = [];
 }

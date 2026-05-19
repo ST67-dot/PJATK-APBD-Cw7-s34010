@@ -8,7 +8,7 @@ namespace WebApplication1.Controllers;
 
 [ApiController]
 [Route("api/pcs")]
-public class PCsController(IPCsService service) : ControllerBase {
+public class PcController(IPcService service) : ControllerBase {
 
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken) {
@@ -24,13 +24,13 @@ public class PCsController(IPCsService service) : ControllerBase {
         }
     }
     [HttpPost]
-    public async Task<IActionResult> Add([FromBody] CreatePCsRequestDto dto, CancellationToken cancellationToken) {
+    public async Task<IActionResult> Add([FromBody] CreatePcRequestDto dto, CancellationToken cancellationToken) {
         var pc = await service.AddAsync(dto, cancellationToken);
         return CreatedAtAction(nameof(GetById), new { id = pc.Id }, pc);
     }
     [HttpPut("{id:int}")]
     
-    public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdatePCsRequestDto request,
+    public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdatePcRequestDto request,
         CancellationToken cancellationToken) {
         try
         {

@@ -3,7 +3,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebApplication1.Models;
 [Table("ComponentManufacturers")]
-public class ComponentManufacturers {
+public class ComponentManufacturer {
+    [Key]
     public int Id { get; set; }
     [MaxLength(30)]
     public string? Abbreviation { get; set; }= string.Empty;
@@ -11,5 +12,5 @@ public class ComponentManufacturers {
     public string? FullName { get; set; }= string.Empty;
     public DateTime FoundationDate { get; set; }
     
-    public IEnumerable<Components> Components { get; set; } = [];
+    public IEnumerable<Component> Components { get; set; } = [];
 }

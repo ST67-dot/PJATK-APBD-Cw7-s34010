@@ -1,6 +1,6 @@
 ﻿namespace WebApplication1.DTOs;
 
-public record ComponentsManufacturerResponseDto(
+public record ComponentManufacturerResponseDto(
      int Id,
      string? Abbreviation,
      string? FullName,

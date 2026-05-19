@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebApplication1.DTOs;
 
-public class UpdatePCsRequestDto {
+public class UpdatePcRequestDto {
     [MaxLength(50)] public string? Name { get; set; } = string.Empty;
 
     [Required, Column(TypeName = "float(5)")]

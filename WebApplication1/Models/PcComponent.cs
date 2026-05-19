@@ -5,13 +5,13 @@ namespace WebApplication1.Models;
 
 
 [Table("PCComponents"),PrimaryKey(nameof(PCId),nameof(ComponentCode))]
-public class PCComponents {
+public class PcComponent {
     public int PCId { get; set; }
     [Column(TypeName = "char(10)")]
     public string ComponentCode { get; set; } = String.Empty;
     public int Amount { get; set; }
     [ForeignKey(nameof(PCId))]
-    public PCs PCs { get; set; } = null!;
+    public Pc Pc { get; set; } = null!;
     [ForeignKey(nameof(ComponentCode))]
-    public Components Components { get; set; } = null!;
+    public Component Component { get; set; } = null!;
 }

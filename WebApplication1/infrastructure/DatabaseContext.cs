@@ -4,46 +4,46 @@ using WebApplication1.Models;
 namespace WebApplication1.infrastructure;
 
 public class DatabaseContext(DbContextOptions opt) : DbContext(opt) {
-    public DbSet<ComponentManufacturers> ComponentManufacturers { get; set; }
-    public DbSet<Components> Components { get; set; }
-    public DbSet<ComponentTypes> ComponentTypes { get; set; }
-    public DbSet<PCComponents> PCComponents { get; set; }
-    public DbSet<PCs> PCs { get; set; }
+    public DbSet<ComponentManufacturer> ComponentManufacturers { get; set; }
+    public DbSet<Component> Components { get; set; }
+    public DbSet<ComponentType> ComponentTypes { get; set; }
+    public DbSet<PcComponent> PCComponents { get; set; }
+    public DbSet<Pc> PCs { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<ComponentTypes>().HasData(
-            new ComponentTypes {
+        modelBuilder.Entity<ComponentType>().HasData(
+            new ComponentType {
                 Id = 1,
                 Abbreviation = "CPU",
                 Name = "Procesor"
             },
-            new ComponentTypes {
+            new ComponentType {
                 Id = 2,
                 Abbreviation = "GPU",
                 Name = "Karta graficzna"
             },
-            new ComponentTypes {
+            new ComponentType {
                 Id = 3,
                 Abbreviation = "RAM",
                 Name = "Pamięć RAM"
             }
         );
 
-        modelBuilder.Entity<ComponentManufacturers>().HasData(
-            new ComponentManufacturers {
+        modelBuilder.Entity<ComponentManufacturer>().HasData(
+            new ComponentManufacturer {
                 Id = 1,
                 Abbreviation = "INTC",
                 FullName = "Intel Corporation",
                 FoundationDate = new DateTime(1968, 7, 18)
             },
-            new ComponentManufacturers {
+            new ComponentManufacturer {
                 Id = 2,
                 Abbreviation = "NVDA",
                 FullName = "NVIDIA Corporation",
                 FoundationDate = new DateTime(1993, 4, 5)
             },
-            new ComponentManufacturers {
+            new ComponentManufacturer {
                 Id = 3,
                 Abbreviation = "KING",
                 FullName = "Kingston Technology",
@@ -51,32 +51,32 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt) {
             }
         );
 
-        modelBuilder.Entity<Components>().HasData(
-            new Components {
+        modelBuilder.Entity<Component>().HasData(
+            new Component {
                 Code = "CPU0000001",
                 Name = "Intel Core i7",
                 Description = "Procesor 8-rdzeniowy",
-                ComponentManufacturersId = 1,
-                ComponentTypesId = 1
+                ComponentManufacturerId = 1,
+                ComponentTypeId = 1
             },
-            new Components {
+            new Component {
                 Code = "GPU0000001",
                 Name = "RTX 4070",
                 Description = "Karta graficzna gamingowa",
-                ComponentManufacturersId = 2,
-                ComponentTypesId = 2
+                ComponentManufacturerId = 2,
+                ComponentTypeId = 2
             },
-            new Components {
+            new Component {
                 Code = "RAM0000001",
                 Name = "Kingston Fury 16GB",
                 Description = "Pamięć DDR4 16GB",
-                ComponentManufacturersId = 3,
-                ComponentTypesId = 3
+                ComponentManufacturerId = 3,
+                ComponentTypeId = 3
             }
         );
 
-        modelBuilder.Entity<PCs>().HasData(
-            new PCs {
+        modelBuilder.Entity<Pc>().HasData(
+            new Pc {
                 Id = 1,
                 Name = "Gaming Beast",
                 Weight = 12.5f,
@@ -84,7 +84,7 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt) {
                 CreatedAt = new DateTime(2024, 1, 10, 12, 0, 0),
                 Stock = 5
             },
-            new PCs {
+            new Pc {
                 Id = 2,
                 Name = "Office Pro",
                 Weight = 8.2f,
@@ -92,7 +92,7 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt) {
                 CreatedAt = new DateTime(2024, 2, 15, 9, 30, 0),
                 Stock = 10
             },
-            new PCs {
+            new Pc {
                 Id = 3,
                 Name = "Mini PC",
                 Weight = 4.7f,
@@ -102,18 +102,18 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt) {
             }
         );
 
-        modelBuilder.Entity<PCComponents>().HasData(
-            new PCComponents {
+        modelBuilder.Entity<PcComponent>().HasData(
+            new PcComponent {
                 PCId = 1,
                 ComponentCode = "CPU0000001",
                 Amount = 1
             },
-            new PCComponents {
+            new PcComponent {
                 PCId = 1,
                 ComponentCode = "GPU0000001",
                 Amount = 1
             },
-            new PCComponents {
+            new PcComponent {
                 PCId = 2,
                 ComponentCode = "RAM0000001",
                 Amount = 2

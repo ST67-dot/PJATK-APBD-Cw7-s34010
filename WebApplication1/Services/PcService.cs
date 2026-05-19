@@ -7,9 +7,9 @@ using WebApplication1.Models;
 
 namespace WebApplication1.Services;
 
-public class PCsService(DatabaseContext ctx) : IPCsService {
-    public async Task<IEnumerable<PCsResponseDto>> GetAllAsync(CancellationToken cancellationToken) {
-        return await ctx.PCs.Select(pc => new PCsResponseDto(
+public class PcService(DatabaseContext ctx) : IPcService {
+    public async Task<IEnumerable<PcResponseDto>> GetAllAsync(CancellationToken cancellationToken) {
+        return await ctx.PCs.Select(pc => new PcResponseDto(
             pc.Id,
             pc.Name,
             pc.Weight,
@@ -19,9 +19,9 @@ public class PCsService(DatabaseContext ctx) : IPCsService {
             )).ToListAsync(cancellationToken);
     }
 
-    public async Task<PCsDetailsResponseDto> GetByIdAsync(int id, CancellationToken cancellationToken) {
+    public async Task<PcDetailsResponseDto> GetByIdAsync(int id, CancellationToken cancellationToken) {
         return await ctx.PCs.Where(e => e.Id == id)
-            .Select(pc => new PCsDetailsResponseDto (
+            .Select(pc => new PcDetailsResponseDto (
                 pc.Id,
                 pc.Name,
                 pc.Weight,
@@ -31,19 +31,19 @@ public class PCsService(DatabaseContext ctx) : IPCsService {
                 pc.PCComponents.Select(pcc => new PcComponentResponseDto (
                     pcc.Amount,
                     new ComponentsResponseDto (
-                        pcc.Components.Code,
-                        pcc.Components.Description,
-                        pcc.Components.Name,
-                        new ComponentsManufacturerResponseDto (
-                            pcc.Components.ComponentManufacturers.Id,
-                            pcc.Components.ComponentManufacturers.Abbreviation,
-                            pcc.Components.ComponentManufacturers.FullName,
-                            pcc.Components.ComponentManufacturers.FoundationDate
+                        pcc.Component.Code,
+                        pcc.Component.Description,
+                        pcc.Component.Name,
+                        new ComponentManufacturerResponseDto (
+                            pcc.Component.ComponentManufacturer.Id,
+                            pcc.Component.ComponentManufacturer.Abbreviation,
+                            pcc.Component.ComponentManufacturer.FullName,
+                            pcc.Component.ComponentManufacturer.FoundationDate
                         ),
-                        new ComponentTypesResponseDto(
-                            pcc.Components.ComponentTypes.Id,
-                            pcc.Components.ComponentTypes.Abbreviation,
-                            pcc.Components.ComponentTypes.Name
+                        new ComponentTypeResponseDto(
+                            pcc.Component.ComponentType.Id,
+                            pcc.Component.ComponentType.Abbreviation,
+                            pcc.Component.ComponentType.Name
                             )
                     )
                 )).ToList()
@@ -51,8 +51,8 @@ public class PCsService(DatabaseContext ctx) : IPCsService {
                ?? throw new NotFoundException($"Pc with id {id} not found");
     }
 
-    public async Task<PCsResponseDto> AddAsync(CreatePCsRequestDto request, CancellationToken cancellationToken) {
-        var pc = new PCs {
+    public async Task<PcResponseDto> AddAsync(CreatePcRequestDto request, CancellationToken cancellationToken) {
+        var pc = new Pc {
             Name = request.Name,
             Weight = request.Weight,
             Warranty = request.Warranty,
@@ -62,7 +62,7 @@ public class PCsService(DatabaseContext ctx) : IPCsService {
         ctx.Add(pc);
         await ctx.SaveChangesAsync(cancellationToken);
 
-        return new PCsResponseDto(
+        return new PcResponseDto(
             pc.Id,
             pc.Name,
             pc.Weight,
@@ -71,7 +71,7 @@ public class PCsService(DatabaseContext ctx) : IPCsService {
             pc.Stock);
     }
 
-    public async Task UpdateAsync(int id, UpdatePCsRequestDto request, CancellationToken cancellationToken) {
+    public async Task UpdateAsync(int id, UpdatePcRequestDto request, CancellationToken cancellationToken) {
         int affectedRows = await ctx.PCs.Where(e => e.Id == id)
             .ExecuteUpdateAsync(setters => setters
                     .SetProperty(e => e.Name, request.Name)

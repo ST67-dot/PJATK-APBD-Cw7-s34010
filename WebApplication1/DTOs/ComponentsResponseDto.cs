@@ -4,6 +4,6 @@ public record ComponentsResponseDto (
     string Code ,
     string? Name ,
     string? Description ,
-    ComponentsManufacturerResponseDto Manufacturer,
-    ComponentTypesResponseDto Type
+    ComponentManufacturerResponseDto Manufacturer,
+    ComponentTypeResponseDto Type
 );

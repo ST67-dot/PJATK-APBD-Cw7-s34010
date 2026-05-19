@@ -1,6 +1,6 @@
 ﻿namespace WebApplication1.DTOs;
 
-public record PCsDetailsResponseDto (
+public record PcDetailsResponseDto (
     int Id ,
     string? Name ,
     float Weight,

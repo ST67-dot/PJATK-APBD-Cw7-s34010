@@ -10,7 +10,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddScoped<IPCsService, PCsService>();
+builder.Services.AddScoped<IPcService, PcService>();
 
 builder.Services.AddDbContext<DatabaseContext>(opt => {
     opt.UseSqlServer(builder.Configuration.GetConnectionString("Default"));

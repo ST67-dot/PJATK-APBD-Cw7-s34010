@@ -22,7 +22,60 @@ namespace WebApplication1.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("WebApplication1.Models.ComponentManufacturers", b =>
+            modelBuilder.Entity("WebApplication1.Models.Component", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasColumnType("char(10)");
+
+                    b.Property<int>("ComponentManufacturerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ComponentTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Code");
+
+                    b.HasIndex("ComponentManufacturerId");
+
+                    b.HasIndex("ComponentTypeId");
+
+                    b.ToTable("Components");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "CPU0000001",
+                            ComponentManufacturerId = 1,
+                            ComponentTypeId = 1,
+                            Description = "Procesor 8-rdzeniowy",
+                            Name = "Intel Core i7"
+                        },
+                        new
+                        {
+                            Code = "GPU0000001",
+                            ComponentManufacturerId = 2,
+                            ComponentTypeId = 2,
+                            Description = "Karta graficzna gamingowa",
+                            Name = "RTX 4070"
+                        },
+                        new
+                        {
+                            Code = "RAM0000001",
+                            ComponentManufacturerId = 3,
+                            ComponentTypeId = 3,
+                            Description = "Pamięć DDR4 16GB",
+                            Name = "Kingston Fury 16GB"
+                        });
+                });
+
+            modelBuilder.Entity("WebApplication1.Models.ComponentManufacturer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -69,7 +122,7 @@ namespace WebApplication1.Migrations
                         });
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.ComponentTypes", b =>
+            modelBuilder.Entity("WebApplication1.Models.ComponentType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -110,98 +163,7 @@ namespace WebApplication1.Migrations
                         });
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Components", b =>
-                {
-                    b.Property<string>("Code")
-                        .HasColumnType("char(10)");
-
-                    b.Property<int>("ComponentManufacturersId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ComponentTypesId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.HasKey("Code");
-
-                    b.HasIndex("ComponentManufacturersId");
-
-                    b.HasIndex("ComponentTypesId");
-
-                    b.ToTable("Components");
-
-                    b.HasData(
-                        new
-                        {
-                            Code = "CPU0000001",
-                            ComponentManufacturersId = 1,
-                            ComponentTypesId = 1,
-                            Description = "Procesor 8-rdzeniowy",
-                            Name = "Intel Core i7"
-                        },
-                        new
-                        {
-                            Code = "GPU0000001",
-                            ComponentManufacturersId = 2,
-                            ComponentTypesId = 2,
-                            Description = "Karta graficzna gamingowa",
-                            Name = "RTX 4070"
-                        },
-                        new
-                        {
-                            Code = "RAM0000001",
-                            ComponentManufacturersId = 3,
-                            ComponentTypesId = 3,
-                            Description = "Pamięć DDR4 16GB",
-                            Name = "Kingston Fury 16GB"
-                        });
-                });
-
-            modelBuilder.Entity("WebApplication1.Models.PCComponents", b =>
-                {
-                    b.Property<int>("PCId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ComponentCode")
-                        .HasColumnType("char(10)");
-
-                    b.Property<int>("Amount")
-                        .HasColumnType("int");
-
-                    b.HasKey("PCId", "ComponentCode");
-
-                    b.HasIndex("ComponentCode");
-
-                    b.ToTable("PCComponents");
-
-                    b.HasData(
-                        new
-                        {
-                            PCId = 1,
-                            ComponentCode = "CPU0000001",
-                            Amount = 1
-                        },
-                        new
-                        {
-                            PCId = 1,
-                            ComponentCode = "GPU0000001",
-                            Amount = 1
-                        },
-                        new
-                        {
-                            PCId = 2,
-                            ComponentCode = "RAM0000001",
-                            Amount = 2
-                        });
-                });
-
-            modelBuilder.Entity("WebApplication1.Models.PCs", b =>
+            modelBuilder.Entity("WebApplication1.Models.Pc", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -259,60 +221,98 @@ namespace WebApplication1.Migrations
                         });
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Components", b =>
+            modelBuilder.Entity("WebApplication1.Models.PcComponent", b =>
                 {
-                    b.HasOne("WebApplication1.Models.ComponentManufacturers", "ComponentManufacturers")
-                        .WithMany("Components")
-                        .HasForeignKey("ComponentManufacturersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("PCId")
+                        .HasColumnType("int");
 
-                    b.HasOne("WebApplication1.Models.ComponentTypes", "ComponentTypes")
-                        .WithMany("Components")
-                        .HasForeignKey("ComponentTypesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<string>("ComponentCode")
+                        .HasColumnType("char(10)");
 
-                    b.Navigation("ComponentManufacturers");
+                    b.Property<int>("Amount")
+                        .HasColumnType("int");
 
-                    b.Navigation("ComponentTypes");
+                    b.HasKey("PCId", "ComponentCode");
+
+                    b.HasIndex("ComponentCode");
+
+                    b.ToTable("PCComponents");
+
+                    b.HasData(
+                        new
+                        {
+                            PCId = 1,
+                            ComponentCode = "CPU0000001",
+                            Amount = 1
+                        },
+                        new
+                        {
+                            PCId = 1,
+                            ComponentCode = "GPU0000001",
+                            Amount = 1
+                        },
+                        new
+                        {
+                            PCId = 2,
+                            ComponentCode = "RAM0000001",
+                            Amount = 2
+                        });
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.PCComponents", b =>
+            modelBuilder.Entity("WebApplication1.Models.Component", b =>
                 {
-                    b.HasOne("WebApplication1.Models.Components", "Components")
+                    b.HasOne("WebApplication1.Models.ComponentManufacturer", "ComponentManufacturer")
+                        .WithMany("Components")
+                        .HasForeignKey("ComponentManufacturerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WebApplication1.Models.ComponentType", "ComponentType")
+                        .WithMany("Components")
+                        .HasForeignKey("ComponentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ComponentManufacturer");
+
+                    b.Navigation("ComponentType");
+                });
+
+            modelBuilder.Entity("WebApplication1.Models.PcComponent", b =>
+                {
+                    b.HasOne("WebApplication1.Models.Component", "Component")
                         .WithMany("PcComponents")
                         .HasForeignKey("ComponentCode")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WebApplication1.Models.PCs", "PCs")
+                    b.HasOne("WebApplication1.Models.Pc", "Pc")
                         .WithMany("PCComponents")
                         .HasForeignKey("PCId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Components");
+                    b.Navigation("Component");
 
-                    b.Navigation("PCs");
+                    b.Navigation("Pc");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.ComponentManufacturers", b =>
-                {
-                    b.Navigation("Components");
-                });
-
-            modelBuilder.Entity("WebApplication1.Models.ComponentTypes", b =>
-                {
-                    b.Navigation("Components");
-                });
-
-            modelBuilder.Entity("WebApplication1.Models.Components", b =>
+            modelBuilder.Entity("WebApplication1.Models.Component", b =>
                 {
                     b.Navigation("PcComponents");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.PCs", b =>
+            modelBuilder.Entity("WebApplication1.Models.ComponentManufacturer", b =>
+                {
+                    b.Navigation("Components");
+                });
+
+            modelBuilder.Entity("WebApplication1.Models.ComponentType", b =>
+                {
+                    b.Navigation("Components");
+                });
+
+            modelBuilder.Entity("WebApplication1.Models.Pc", b =>
                 {
                     b.Navigation("PCComponents");
                 });
