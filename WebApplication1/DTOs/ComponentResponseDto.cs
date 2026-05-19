@@ -1,6 +1,6 @@
 ﻿namespace WebApplication1.DTOs;
 
-public record ComponentsResponseDto (
+public record ComponentResponseDto (
     string Code ,
     string? Name ,
     string? Description ,

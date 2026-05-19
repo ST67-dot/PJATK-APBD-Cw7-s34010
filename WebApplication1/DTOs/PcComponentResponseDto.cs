@@ -2,4 +2,4 @@
 
 public record PcComponentResponseDto(
     int Amount,
-    ComponentsResponseDto Component);
+    ComponentResponseDto Component);

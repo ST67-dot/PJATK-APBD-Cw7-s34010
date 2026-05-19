@@ -30,7 +30,7 @@ public class PcService(DatabaseContext ctx) : IPcService {
                 pc.Stock,
                 pc.PCComponents.Select(pcc => new PcComponentResponseDto (
                     pcc.Amount,
-                    new ComponentsResponseDto (
+                    new ComponentResponseDto (
                         pcc.Component.Code,
                         pcc.Component.Description,
                         pcc.Component.Name,
